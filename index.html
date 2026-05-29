@@ -5,35 +5,80 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vite App</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700&display=swap');
+    </style>
   </head>
   <body>
     <div id="app">
+      <h1 class="title">💰 Calculadora 50/20/30</h1>
       <form>
-        <label for="input-salary">Salario:</label>
-        <input id="input-salary" type="number" placeholder="Salario" />
+        <div class="input-group">
+          <label for="input-salary">
+            <span class="icon">💵</span> Salario Mensual
+          </label>
+          <input 
+            id="input-salary" 
+            type="number" 
+            placeholder="Ingresa tu salario" 
+            min="0"
+            step="0.01"
+          />
+        </div>
       </form>
-      <div>
-        <label for="input-50">50%</label>
-        <input
-          id="input-50"
-          type="number"
-          title="50% en gastos imprescindibles"
-          disabled
-        />
-        <label for="input-20">20%</label>
-        <input
-          id="input-20"
-          type="number"
-          title="20% para tener un ahorro"
-          disabled
-        />
-        <label for="input-30">30%</label>
-        <input
-          id="input-30"
-          type="number"
-          title="30% para satisfacer tus gustos o necesidades"
-          disabled
-        />
+      <div class="results">
+        <div class="result-card card-50">
+          <div class="percentage">50%</div>
+          <div class="label">Gastos Esenciales</div>
+          <div class="icon">🏠</div>
+          <input
+            id="input-50"
+            type="text"
+            title="50% en gastos imprescindibles"
+            disabled
+            placeholder="$0.00"
+          />
+        </div>
+        <div class="result-card card-20">
+          <div class="percentage">20%</div>
+          <div class="label">Ahorro</div>
+          <div class="icon">🐷</div>
+          <input
+            id="input-20"
+            type="text"
+            title="20% para tener un ahorro"
+            disabled
+            placeholder="$0.00"
+          />
+        </div>
+        <div class="result-card card-30">
+          <div class="percentage">30%</div>
+          <div class="label">Gustos Personales</div>
+          <div class="icon">🎉</div>
+          <input
+            id="input-30"
+            type="text"
+            title="30% para satisfacer tus gustos o necesidades"
+            disabled
+            placeholder="$0.00"
+          />
+        </div>
+      </div>
+      
+      <!-- Mario Bros Mini Game -->
+      <div class="game-container">
+        <div class="game-header">
+          <h2 class="game-title">🍄 Super Mario Jump 🍄</h2>
+          <div class="score-board">
+            <span>Puntos: <span id="score">0</span></span>
+            <span> | Monedas: <span id="coins">0</span></span>
+          </div>
+        </div>
+        <canvas id="mario-game" width="600" height="300"></canvas>
+        <div class="game-controls">
+          <button id="btn-start" class="game-btn">▶️ Iniciar Juego</button>
+          <p class="instructions">Presiona <kbd>ESPACIO</kbd> o toca para saltar</p>
+        </div>
       </div>
     </div>
     <script type="module" src="/main.js"></script>
