@@ -7,27 +7,269 @@
 html {
   font-size: 62.5%; /* Now 10px = 1rem! */
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
 }
 
 body {
   font-size: 16px; /* px fallback */
   font-size: 1.6rem; /* default font-size for document */
   line-height: 1.5; /* a nice line-height */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem;
 }
 
-#app{
+#app {
   display: flex;
-  height: 100vh;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
 }
 
-#app form{
+.title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2rem;
+  color: #333;
+  text-align: center;
   margin-bottom: 2rem;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
 }
 
-#app label{
+#app form {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+#app label {
   font-weight: 600;
+  color: #555;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#app label .icon {
+  font-size: 1.8rem;
+}
+
+#input-salary {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1.6rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+#input-salary:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+.result-card {
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.result-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-50 {
+  border-color: #ff6b6b;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+.card-20 {
+  border-color: #51cf66;
+  background: linear-gradient(135deg, #f0fff4 0%, #ffffff 100%);
+}
+
+.card-30 {
+  border-color: #ffd43b;
+  background: linear-gradient(135deg, #fff9db 0%, #ffffff 100%);
+}
+
+.percentage {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-50 .percentage {
+  color: #ff6b6b;
+}
+
+.card-20 .percentage {
+  color: #51cf66;
+}
+
+.card-30 .percentage {
+  color: #ffd43b;
+}
+
+.label {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.result-card input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  background: white;
+  font-family: inherit;
+}
+
+/* Mario Game Styles */
+.game-container {
+  width: 100%;
+  max-width: 600px;
+  background: linear-gradient(180deg, #5c94fc 0%, #85b4ff 100%);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 4px solid #8b4513;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.game-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  color: white;
+  text-shadow: 3px 3px 0 #000;
+  margin: 0;
+}
+
+.score-board {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: #ffd700;
+  text-shadow: 2px 2px 0 #000;
+}
+
+#mario-game {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 3px solid #000;
+  background: #5c94fc;
+  image-rendering: pixelated;
+}
+
+.game-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.game-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(180deg, #e52521 0%, #b91d1a 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow: 0 4px 0 #8b0000, 0 5px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.1s ease;
+}
+
+.game-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #8b0000, 0 7px 15px rgba(0, 0, 0, 0.3);
+}
+
+.game-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #8b0000, 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.instructions {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: white;
+  text-shadow: 1px 1px 0 #000;
+  margin: 0;
+}
+
+.instructions kbd {
+  background: #333;
+  color: #ffd700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 2px solid #555;
+}
+
+@media (max-width: 600px) {
+  .results {
+    grid-template-columns: 1fr;
+  }
+  
+  .title {
+    font-size: 1.2rem;
+  }
+  
+  body {
+    padding: 1rem;
+  }
+  
+  #app {
+    padding: 1.5rem;
+  }
 }
